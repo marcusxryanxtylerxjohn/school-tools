@@ -59,6 +59,8 @@ if ! have flatpak; then
     *" void "*)                  how="sudo xbps-install -S flatpak" ;;
     *" alpine "*)                how="sudo apk add flatpak" ;;
     *" solus "*)                 how="sudo eopkg install flatpak" ;;
+    *" chimera "*)               how="doas apk add flatpak" ;;
+    *" slackware "*)             how="Flatpak isn't part of Slackware: install it from SlackBuilds.org (e.g. with sbopkg)" ;;
     *)                           how="Install the 'flatpak' package with your distro's package manager." ;;
   esac
   fail "This needs Flatpak, which isn't installed yet." \
@@ -153,7 +155,7 @@ if [ -z "$bundle" ]; then
   dl=$!; dl_start=$(date +%s)
   while kill -0 "$dl" 2>/dev/null; do
     sleep 2
-    got=$(stat -c %s "$bundle.part" 2>/dev/null || echo 0)
+    got=$(wc -c < "$bundle.part" 2>/dev/null | tr -d ' '); got=${got:-0}
     if [ "$got" -eq 0 ]; then
       status "Downloading the launcher... waiting for GitHub to start sending ($(( $(date +%s) - dl_start ))s)"
     elif [ -n "$total" ] && [ "$total" -gt 0 ]; then

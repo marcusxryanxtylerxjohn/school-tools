@@ -5,6 +5,11 @@
   "script": "run.sh",
   "button": "Collect info",
   "order": 50,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "show_details": true,
   "inputs": []
 }

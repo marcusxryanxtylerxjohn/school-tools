@@ -41,7 +41,17 @@ fail()   { if [ "$GUI" = 1 ]; then printf '@status %s\n' "$1"; else printf '\nER
 have()   { command -v "$1" >/dev/null 2>&1; }
 
 version_of() { "$1" --version 2>/dev/null | sed -n 's/^onedrive v\([0-9][0-9.]*\).*/\1/p' | head -1; }
-version_ge() { [ -n "$1" ] && [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]; }
+version_ge() {   # is version $1 at least $2? (Python: works the same everywhere, unlike sort -V)
+  [ -n "$1" ] && python3 -I -c 'import sys; v = lambda s: [int(x) for x in s.split(".") if x.isdigit()]; sys.exit(0 if v(sys.argv[1]) >= v(sys.argv[2]) else 1)' "$1" "$2"
+}
+sha256_of() {    # (sha256sum differs or is missing on BSD-style systems)
+  python3 -I -c 'import hashlib, sys
+h = hashlib.sha256()
+with open(sys.argv[1], "rb") as f:
+    for block in iter(lambda: f.read(1 << 20), b""):
+        h.update(block)
+print(h.hexdigest())' "$1"
+}
 state_get()  { [ -f "$STATE" ] && sed -n "s/^$1=//p" "$STATE" | head -1; }
 ours()       { [ -f "$CONF" ] && grep -qF "$MARK" "$CONF"; }
 systemd_user() { have systemctl && systemctl --user show-environment >/dev/null 2>&1; }
@@ -72,7 +82,7 @@ check_reach() {
 download() {
   local url="$1" out="$2" sum="$3" label="$4" local_copy total got pid start
   local_copy="$HOME/Downloads/$(basename "$out")"
-  if [ -f "$local_copy" ] && [ "$(sha256sum "$local_copy" | cut -d' ' -f1)" = "$sum" ]; then
+  if [ -f "$local_copy" ] && [ "$(sha256_of "$local_copy")" = "$sum" ]; then
     say "Using $local_copy"; cp -f "$local_copy" "$out"; return 0
   fi
   total=$(curl -sSIL -m 20 "$url" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-length:" {n=$2} END {print n}')
@@ -81,7 +91,7 @@ download() {
   pid=$!; start=$(date +%s)
   while kill -0 "$pid" 2>/dev/null; do
     sleep 2
-    got=$(stat -c %s "$out.part" 2>/dev/null || echo 0)
+    got=$(wc -c < "$out.part" 2>/dev/null | tr -d ' '); got=${got:-0}
     if [ "$got" -gt 0 ] && [ -n "$total" ] && [ "$total" -gt 0 ]; then
       status "Downloading $label... $((got * 100 / total))% ($((got / 1048576)) of $((total / 1048576)) MB)"
     else
@@ -89,7 +99,7 @@ download() {
     fi
   done
   wait "$pid" || { rm -f "$out.part"; return 1; }
-  [ "$(sha256sum "$out.part" | cut -d' ' -f1)" = "$sum" ] || { rm -f "$out.part"; say "The download of $label was damaged (wrong checksum)."; return 1; }
+  [ "$(sha256_of "$out.part")" = "$sum" ] || { rm -f "$out.part"; say "The download of $label was damaged (wrong checksum)."; return 1; }
   mv -f "$out.part" "$out"
 }
 
@@ -102,6 +112,7 @@ build_hint() {
     *" opensuse"*|*" suse "*)  echo "sudo zypper install gcc make pkg-config libcurl-devel sqlite3-devel dbus-1-devel" ;;
     *" gentoo "*)              echo "sudo emerge --ask --noreplace net-misc/curl dev-db/sqlite sys-apps/dbus dev-build/make" ;;
     *" void "*)                echo "sudo xbps-install base-devel pkg-config libcurl-devel sqlite-devel dbus-devel" ;;
+    *" slackware "*)           echo "Slackware's full install has them; otherwise: slackpkg install gcc make pkg-config curl sqlite dbus" ;;
     *)                         echo "Install: a C compiler (gcc), make, pkg-config, and the development files for curl, sqlite3 and dbus." ;;
   esac
 }
@@ -118,6 +129,14 @@ build_client() {
                     "  and run:  sudo nixos-rebuild switch" ;;
     *" alpine "*) fail "On Alpine, install the client with:  doas apk add onedrive   then run this again." ;;
   esac
+  # The D compiler download only runs on glibc systems. musl ones (Void musl, Chimera...) need their own package.
+  if ls /lib/ld-musl-*.so.1 >/dev/null 2>&1 || ldd --version 2>&1 | grep -qi musl; then
+    case " $distro " in
+      *" void "*) fail "On Void (musl), install the client with:  sudo xbps-install onedrive   then run this again." ;;
+      *)          fail "This system uses musl, which the OneDrive build here can't handle." \
+                    "If your distro has a package called onedrive (OneDrive Client for Linux), install it and run this again." ;;
+    esac
+  fi
 
   # What the build needs (the D compiler comes with it, the rest is from your distro)
   have cc || have gcc || have clang || missing+=("a C compiler")
@@ -132,7 +151,7 @@ build_client() {
       "Missing: ${missing[*]}" "Open a terminal and type:" "  $(build_hint)"
   fi
   have curl || fail "This needs curl to download, and it isn't installed."
-  have sha256sum && have tar && have xz || fail "This needs sha256sum, tar and xz, which are missing."
+  have python3 && have tar && have xz || fail "This needs python3, tar and xz, which are missing."
 
   mkdir -p "$CACHE" || fail "Couldn't create $CACHE"
   local free_kb; free_kb=$(df -Pk "$CACHE" | awk 'NR==2 {print $4}')
@@ -174,7 +193,9 @@ build_client() {
     tail -20 "$log"
     fail "Building the OneDrive client failed. See the details below."
   fi
-  install -Dm755 "$src/onedrive" "$BIN" || fail "Couldn't put the client in $BIN"
+  # Copy next to it, then rename: works while the old client is running, and on any system
+  mkdir -p "$(dirname "$BIN")" && cp -f "$src/onedrive" "$BIN.new" && chmod 755 "$BIN.new" && mv -f "$BIN.new" "$BIN" \
+    || { rm -f "$BIN.new"; fail "Couldn't put the client in $BIN"; }
   rm -rf "$CACHE"
   say "Built and installed $("$BIN" --version 2>/dev/null | head -1) to $BIN"
 }

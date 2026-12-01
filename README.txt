@@ -125,6 +125,8 @@ then open School Tools again:
   Gentoo:                sudo emerge --ask dev-python/pygobject x11-libs/gtk+:3
                          (use doas instead of sudo if that's what you have)
   Void:                  sudo xbps-install python3-gobject gtk+3
+  Chimera Linux:         doas apk add python-gobject gtk+3
+  Slackware:             a full install already has it; otherwise: slackpkg install pygobject3 gtk+3
   Alpine / postmarketOS: doas apk add py3-gobject3 gtk+3.0
   NixOS:                 no install needed, run it like this from the school-tools folder:
                          nix-shell -p gtk3 gobject-introspection 'python3.withPackages (p: [ p.pygobject3 ])' --run 'python3 school-tools.py'
@@ -134,7 +136,8 @@ then open School Tools again:
 FREEBSD AND OPENBSD
 -------------------
 School Tools also runs on FreeBSD and OpenBSD, showing only the tools that work there. So far that's
-School apps, Fix website warnings, Document fonts and Update School Tools (more are coming).
+School apps, Fix website warnings, Document fonts, Battery health, System info and Update School Tools
+(more are coming). System info also tells you if FreeBSD/OpenBSD has no driver for your Wi-Fi card.
 This is new and less tested: tell whoever gave you this how it goes.
 1. Install what it needs, as root (with su, sudo or doas):
      FreeBSD:  pkg install lang/python3 devel/py-gobject3 x11-toolkits/gtk30 bash curl nss

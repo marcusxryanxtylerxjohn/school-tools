@@ -39,6 +39,7 @@ have certutil || fail "This needs a small tool called certutil, which isn't inst
   "  Fedora:                  sudo dnf install nss-tools" \
   "  Arch / Manjaro:          sudo pacman -S nss" \
   "  openSUSE:                sudo zypper install mozilla-nss-tools" \
+  "  Void:                    sudo xbps-install nss" \
   "  FreeBSD:                 sudo pkg install nss" \
   "  OpenBSD:                 doas pkg_add nss"
 [ -f "$CERT" ] || fail "The certificate file is missing from School Tools. Get a fresh copy."

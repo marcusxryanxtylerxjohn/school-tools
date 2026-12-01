@@ -49,6 +49,8 @@ Install it, then open School Tools again:
   openSUSE:                sudo zypper install python3-gobject-Gdk typelib-1_0-Gtk-3_0
   Gentoo:                  sudo emerge --ask dev-python/pygobject x11-libs/gtk+:3
   Void:                    sudo xbps-install python3-gobject gtk+3
+  Chimera:                 doas apk add python-gobject gtk+3
+  Slackware:               a full install has it; otherwise: slackpkg install pygobject3 gtk+3
   Alpine:                  doas apk add py3-gobject3 gtk+3.0
   FreeBSD:                 sudo pkg install devel/py-gobject3 x11-toolkits/gtk30
   OpenBSD:                 doas pkg_add py3-gobject3 gtk+3

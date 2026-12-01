@@ -5,6 +5,11 @@
   "script": "run.sh",
   "button": "Check battery",
   "order": 40,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "show_details": true,
   "inputs": []
 }
