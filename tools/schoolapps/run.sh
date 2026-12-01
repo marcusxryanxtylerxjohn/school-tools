@@ -64,7 +64,7 @@ fi
 
 # --- How to open them: an app window if possible ---
 browser=""; kind=""
-for b in google-chrome-stable google-chrome chromium chromium-browser brave-browser brave microsoft-edge-stable microsoft-edge vivaldi-stable vivaldi; do
+for b in google-chrome-stable google-chrome chromium chromium-browser brave-browser brave microsoft-edge-stable microsoft-edge vivaldi-stable vivaldi chrome iridium; do
   if have "$b"; then browser="$b"; kind=app; break; fi
 done
 if [ -z "$browser" ] && [ -x /snap/bin/chromium ]; then browser=/snap/bin/chromium; kind=app; fi

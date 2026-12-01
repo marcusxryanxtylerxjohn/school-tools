@@ -5,19 +5,76 @@
   "script": "run.sh",
   "button": "Apply",
   "order": 12,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "show_details": true,
   "inputs": [
-    {"id": "action", "label": "What to do", "type": "choice", "options": [
-      {"value": "add", "label": "Add to the menu"},
-      {"value": "remove", "label": "Remove all school apps from the menu"}
-    ]},
-    {"id": "outlook", "label": "Outlook (school email)", "type": "check", "default": true},
-    {"id": "teams", "label": "Teams", "type": "check", "default": true},
-    {"id": "onenote", "label": "OneNote", "type": "check", "default": true},
-    {"id": "onedrive", "label": "OneDrive", "type": "check", "default": true},
-    {"id": "office", "label": "Word, PowerPoint and Excel (online)", "type": "check", "default": true},
-    {"id": "connect", "label": "Connect (WA Education)", "type": "check", "default": true},
-    {"id": "compass", "label": "Compass", "type": "check", "default": true},
-    {"id": "compass_address", "label": "Compass address", "type": "text", "placeholder": "yourschool.compass.education", "strip_spaces": true}
+    {
+      "id": "action",
+      "label": "What to do",
+      "type": "choice",
+      "options": [
+        {
+          "value": "add",
+          "label": "Add to the menu"
+        },
+        {
+          "value": "remove",
+          "label": "Remove all school apps from the menu"
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "label": "Outlook (school email)",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "teams",
+      "label": "Teams",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "onenote",
+      "label": "OneNote",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "onedrive",
+      "label": "OneDrive",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "office",
+      "label": "Word, PowerPoint and Excel (online)",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "connect",
+      "label": "Connect (WA Education)",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "compass",
+      "label": "Compass",
+      "type": "check",
+      "default": true
+    },
+    {
+      "id": "compass_address",
+      "label": "Compass address",
+      "type": "text",
+      "placeholder": "yourschool.compass.education",
+      "strip_spaces": true
+    }
   ]
 }

@@ -131,6 +131,19 @@ then open School Tools again:
                          (not tested yet)
 
 
+FREEBSD AND OPENBSD
+-------------------
+School Tools also runs on FreeBSD and OpenBSD, showing only the tools that work there. So far that's
+School apps, Fix website warnings, Document fonts and Update School Tools (more are coming).
+This is new and less tested: tell whoever gave you this how it goes.
+1. Install what it needs, as root (with su, sudo or doas):
+     FreeBSD:  pkg install lang/python3 devel/py-gobject3 x11-toolkits/gtk30 bash curl nss
+     OpenBSD:  pkg_add py3-gobject3 gtk+3 bash curl nss
+2. Use the zip (see HOW TO OPEN IT), and start it from a terminal the first time:
+     python3 ~/school-tools/school-tools.py
+3. Click "Add to applications menu".
+
+
 TRYING IT ON A LIVE USB
 -----------------------
 A live USB (booting Linux off a USB stick without installing it) forgets everything when you

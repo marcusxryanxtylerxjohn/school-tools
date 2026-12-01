@@ -38,7 +38,9 @@ have certutil || fail "This needs a small tool called certutil, which isn't inst
   "  Ubuntu / Mint / Debian:  sudo apt install libnss3-tools" \
   "  Fedora:                  sudo dnf install nss-tools" \
   "  Arch / Manjaro:          sudo pacman -S nss" \
-  "  openSUSE:                sudo zypper install mozilla-nss-tools"
+  "  openSUSE:                sudo zypper install mozilla-nss-tools" \
+  "  FreeBSD:                 sudo pkg install nss" \
+  "  OpenBSD:                 doas pkg_add nss"
 [ -f "$CERT" ] || fail "The certificate file is missing from School Tools. Get a fresh copy."
 if have openssl; then
   fp=$(openssl x509 -in "$CERT" -noout -fingerprint -sha256 2>/dev/null | cut -d= -f2)
@@ -61,7 +63,7 @@ for pattern in \
 done
 
 chromium_found=0
-for b in google-chrome google-chrome-stable chromium chromium-browser brave brave-browser vivaldi vivaldi-stable microsoft-edge microsoft-edge-stable opera; do
+for b in google-chrome google-chrome-stable chromium chromium-browser brave brave-browser vivaldi vivaldi-stable microsoft-edge microsoft-edge-stable opera chrome iridium; do
   have "$b" && chromium_found=1
 done
 for d in google-chrome chromium BraveSoftware vivaldi microsoft-edge opera; do

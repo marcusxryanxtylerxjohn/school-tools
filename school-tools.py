@@ -8,6 +8,7 @@ See README.txt for how to add a tool.
 """
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -32,6 +33,8 @@ VERSION = read_text(APP_DIR / "VERSION", "?")
 # How this copy was installed: "deb" or "rpm" (system package), "appimage", or "" (the zip)
 PACKAGED = read_text(APP_DIR / "PACKAGED")
 APPIMAGE = os.environ.get("APPIMAGE", "") if PACKAGED == "appimage" else ""
+# Which system this is: tools list the ones they work on in tool.json "platforms" (default: linux only)
+PLATFORM = next((name for name in ("linux", "freebsd", "openbsd", "netbsd") if sys.platform.startswith(name)), sys.platform)
 
 if len(sys.argv) > 1 and sys.argv[1] in ("--version", "-V"):
     print("School Tools %s%s" % (VERSION, " (%s)" % PACKAGED if PACKAGED else ""))
@@ -47,6 +50,8 @@ Install it, then open School Tools again:
   Gentoo:                  sudo emerge --ask dev-python/pygobject x11-libs/gtk+:3
   Void:                    sudo xbps-install python3-gobject gtk+3
   Alpine:                  doas apk add py3-gobject3 gtk+3.0
+  FreeBSD:                 sudo pkg install devel/py-gobject3 x11-toolkits/gtk30
+  OpenBSD:                 doas pkg_add py3-gobject3 gtk+3
 On a live USB (Arch-based) use  sudo pacman -Sy python-gobject gtk3  instead.
 More help (NixOS too) is in README.txt."""
 
@@ -93,6 +98,8 @@ def load_tools():
         if not (meta_file.parent / meta.get("script", "run.sh")).is_file():
             print(f"Skipping {meta_file.parent.name}: script not found", file=sys.stderr)
             continue
+        if PLATFORM not in meta.get("platforms", ["linux"]):
+            continue    # doesn't work on this system (e.g. Linux-only tools on FreeBSD)
         tools.append((meta_file.parent, meta))
     tools.sort(key=lambda t: (t[1].get("order", 100), t[1].get("name", t[0].name)))
     return tools
@@ -265,6 +272,10 @@ class ToolPage(Gtk.Box):
 
         script = self.folder / self.meta.get("script", "run.sh")
         if script.suffix == ".sh":
+            if not shutil.which("bash"):
+                hint = {"freebsd": "sudo pkg install bash", "openbsd": "doas pkg_add bash"}.get(PLATFORM, "install the bash package")
+                self.set_status("This tool needs bash, which isn't installed. In a terminal: %s" % hint, "error")
+                return
             cmd = ["bash", str(script)]
         elif script.suffix == ".py":
             cmd = [sys.executable, str(script)]

@@ -15,7 +15,9 @@ say()    { printf '%s\n' "$*"; }
 status() { if [ "$GUI" = 1 ]; then printf '@status %s\n' "$*"; else printf '>> %s\n' "$*"; fi; }
 fail()   { if [ "$GUI" = 1 ]; then printf '@status %s\n' "$1"; else printf '\nERROR: %s\n' "$1" >&2; fi; shift; for l in "$@"; do say "$l"; done; exit 1; }
 have()   { command -v "$1" >/dev/null 2>&1; }
-version_ge() { [ -n "$1" ] && [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]; }
+version_ge() {   # is version $1 at least $2?
+  [ -n "$1" ] && python3 -I -c 'import sys; v = lambda s: [int(x) for x in s.split(".") if x.isdigit()]; sys.exit(0 if v(sys.argv[1]) >= v(sys.argv[2]) else 1)' "$1" "$2"
+}
 
 # Can this laptop download from $1? 0 = yes, 1 = the school's web filter is in the way, 2 = can't reach it
 check_reach() {
@@ -132,13 +134,13 @@ for d in "$APP_DIR"/tools/*/; do
   n="$(basename "$d")"
   printf '%s\n' "$shipped" | grep -qxF "$n" && continue
   [ -e "$new/tools/$n" ] && continue
-  cp -a "$d" "$new/tools/$n" && say "Kept your own tool: $n"
+  cp -Rp "$d" "$new/tools/$n" && say "Kept your own tool: $n"
 done
 
 # Swap: copy the new version next to the old folder, then switch them (same disk, so it's instant)
 staged="$APP_DIR.new-$$"; old="$APP_DIR.old-$$"
 rm -rf "$staged"
-cp -a "$new" "$staged" || { rm -rf "$staged"; fail "Couldn't copy the new version into place (disk full?)."; }
+cp -Rp "$new" "$staged" || { rm -rf "$staged"; fail "Couldn't copy the new version into place (disk full?)."; }
 if mv "$APP_DIR" "$old"; then
   if ! mv "$staged" "$APP_DIR"; then
     mv "$old" "$APP_DIR"; rm -rf "$staged"

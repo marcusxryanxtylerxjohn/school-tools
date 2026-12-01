@@ -5,11 +5,27 @@
   "script": "run.sh",
   "button": "Apply",
   "order": 35,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "show_details": true,
   "inputs": [
-    {"id": "action", "label": "What to do", "type": "choice", "options": [
-      {"value": "install", "label": "Install the fonts"},
-      {"value": "remove", "label": "Remove them"}
-    ]}
+    {
+      "id": "action",
+      "label": "What to do",
+      "type": "choice",
+      "options": [
+        {
+          "value": "install",
+          "label": "Install the fonts"
+        },
+        {
+          "value": "remove",
+          "label": "Remove them"
+        }
+      ]
+    }
   ]
 }

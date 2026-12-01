@@ -5,5 +5,10 @@
   "script": "run.sh",
   "button": "Check for updates",
   "order": 90,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "inputs": []
 }

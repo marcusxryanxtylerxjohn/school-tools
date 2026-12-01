@@ -5,12 +5,32 @@
   "script": "run.sh",
   "button": "Apply",
   "order": 30,
+  "platforms": [
+    "linux",
+    "freebsd",
+    "openbsd"
+  ],
   "show_details": true,
   "inputs": [
-    {"id": "action", "label": "What to do", "type": "choice", "options": [
-      {"value": "install", "label": "Add the school certificate"},
-      {"value": "remove", "label": "Remove the school certificate"}
-    ]},
-    {"id": "consent", "label": "I understand the school can see my secure browsing while I'm on school Wi-Fi", "type": "check"}
+    {
+      "id": "action",
+      "label": "What to do",
+      "type": "choice",
+      "options": [
+        {
+          "value": "install",
+          "label": "Add the school certificate"
+        },
+        {
+          "value": "remove",
+          "label": "Remove the school certificate"
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "label": "I understand the school can see my secure browsing while I'm on school Wi-Fi",
+      "type": "check"
+    }
   ]
 }

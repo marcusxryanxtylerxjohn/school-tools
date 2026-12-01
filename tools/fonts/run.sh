@@ -32,9 +32,17 @@ if [ "$ACTION" = remove ]; then
 fi
 
 # --- Check the bundled files are intact ---
-if have sha256sum; then
-  (cd "$HERE/files" && sha256sum -c ../SHA256SUMS --quiet >/dev/null 2>&1) \
-    || fail "Some font files in School Tools are damaged or missing. Get a fresh copy."
+if have python3; then
+  python3 -I - "$HERE/files" "$HERE/SHA256SUMS" <<'EOF' || fail "Some font files in School Tools are damaged or missing. Get a fresh copy."
+import hashlib, os, sys
+base, sums = sys.argv[1], sys.argv[2]
+for line in open(sums):
+    want, name = line.split(None, 1)
+    name = name.strip().lstrip("*")
+    with open(os.path.join(base, name), "rb") as f:
+        if hashlib.sha256(f.read()).hexdigest() != want:
+            sys.exit(1)
+EOF
 fi
 
 # --- Install the families this laptop is missing ---
