@@ -73,7 +73,7 @@ jobs:
           grep -q "$(tr -d '[:space:]' < /usr/share/school-tools/VERSION)-1" pkg.txt
           test -f /usr/share/applications/school-tools.desktop
           test -x /usr/share/school-tools/tools/wifi/run.sh
-          python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk; print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())'
+          python3 -c 'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("Gdk", "3.0"); from gi.repository import Gdk, Gtk; print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())'
 
   test-rpm:
     needs: build
@@ -97,7 +97,7 @@ jobs:
           school-tools --version | tee version.txt
           grep -q '(rpm)' version.txt
           test -x /usr/share/school-tools/tools/wifi/run.sh
-          python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk; print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())'
+          python3 -c 'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("Gdk", "3.0"); from gi.repository import Gdk, Gtk; print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())'
 
   test-appimage:
     needs: build

@@ -30,9 +30,10 @@ overrides:
     depends: [python3, python3-gi, gir1.2-gtk-3.0]
     recommends: [network-manager, curl, libnss3-tools, fontconfig]
   rpm:
-    # works on Fedora and openSUSE, whose package names differ
+    # works on Fedora and openSUSE, whose package names differ. openSUSE's names go first: on
+    # openSUSE something else also provides "gtk3", without the GTK typelib the app needs.
     depends:
       - python3
-      - (python3-gobject or python3-gobject-Gdk)
-      - (gtk3 or typelib-1_0-Gtk-3_0)
+      - (python3-gobject-Gdk or python3-gobject)
+      - (typelib-1_0-Gtk-3_0 or gtk3)
     recommends: [curl]
