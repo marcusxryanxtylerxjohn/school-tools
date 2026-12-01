@@ -1,0 +1,3 @@
+#!/bin/sh
+# Starts School Tools (installed by the .deb/.rpm package)
+exec python3 /usr/share/school-tools/school-tools.py "$@"

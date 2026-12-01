@@ -3,7 +3,17 @@
 Made for **HSHS students** using Linux on their laptops: little helpers for school, in one plain window,
 for people who'd rather not use the terminal.
 
-**[Download school-tools.zip](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools.zip)**, extract it, then follow "How to open it" in [README.txt](README.txt).
+## Download
+
+| Your laptop | Get | Then |
+|---|---|---|
+| Ubuntu, Mint, Debian, Pop!_OS | [school-tools.deb](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools.deb) | Double-click, Install |
+| Fedora, openSUSE | [school-tools.rpm](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools.rpm) | Double-click, Install |
+| Any distro (Intel/AMD) | [school-tools-x86_64.AppImage](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools-x86_64.AppImage) | Allow executing, double-click |
+| Any distro (ARM) | [school-tools-aarch64.AppImage](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools-aarch64.AppImage) | Allow executing, double-click |
+| Anything else | [school-tools.zip](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools.zip) | Extract, see [README.txt](README.txt) |
+
+Details for each are under "Getting it" in [README.txt](README.txt). Once you have it, "Update School Tools" in the app keeps it up to date.
 
 | Tool | What it does |
 |---|---|

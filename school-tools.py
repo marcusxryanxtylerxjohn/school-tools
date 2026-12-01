@@ -16,7 +16,26 @@ from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 TOOLS_DIR = APP_DIR / "tools"
-MENU_FILE = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "applications" / "school-tools.desktop"
+DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+MENU_FILE = DATA_HOME / "applications" / "school-tools.desktop"
+ICON_FILE = APP_DIR / "school-tools.svg"
+
+
+def read_text(path, default=""):
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return default
+
+
+VERSION = read_text(APP_DIR / "VERSION", "?")
+# How this copy was installed: "deb" or "rpm" (system package), "appimage", or "" (the zip)
+PACKAGED = read_text(APP_DIR / "PACKAGED")
+APPIMAGE = os.environ.get("APPIMAGE", "") if PACKAGED == "appimage" else ""
+
+if len(sys.argv) > 1 and sys.argv[1] in ("--version", "-V"):
+    print("School Tools %s%s" % (VERSION, " (%s)" % PACKAGED if PACKAGED else ""))
+    sys.exit(0)
 
 GTK_HELP = """School Tools needs GTK for Python, which isn't installed on this laptop.
 
@@ -320,7 +339,12 @@ class MainWindow(Gtk.Window):
     def __init__(self, tools):
         super().__init__(title="School Tools")
         self.set_default_size(700, 460)
-        self.set_icon_name(first_icon("applications-system", "preferences-system", "system-run"))
+        self.set_icon_name(first_icon("school-tools", "applications-system", "preferences-system", "system-run"))
+        if ICON_FILE.exists():
+            try:
+                self.set_icon_from_file(str(ICON_FILE))
+            except GLib.Error:
+                pass
         self.pages = []
 
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -381,21 +405,34 @@ class MainWindow(Gtk.Window):
             row.page.make_default()
 
     def in_menu(self):
-        try:
-            return str(APP_DIR / "school-tools.py") in MENU_FILE.read_text(encoding="utf-8")
-        except OSError:
-            return False
+        if PACKAGED in ("deb", "rpm"):
+            return True          # the package already put it in the menu
+        target = APPIMAGE or str(APP_DIR / "school-tools.py")
+        return bool(target) and target in read_text(MENU_FILE)
 
     def on_add_to_menu(self, _button):
+        if APPIMAGE:
+            command = desktop_exec_quote(APPIMAGE)       # the AppImage file itself, not its temporary mount
+        else:
+            command = "%s %s" % (desktop_exec_quote(sys.executable), desktop_exec_quote(str(APP_DIR / "school-tools.py")))
+        icon = first_icon("applications-system", "preferences-system", "system-run")
+        try:
+            if ICON_FILE.exists():
+                icon_dir = DATA_HOME / "icons" / "hicolor" / "scalable" / "apps"
+                icon_dir.mkdir(parents=True, exist_ok=True)
+                (icon_dir / "school-tools.svg").write_bytes(ICON_FILE.read_bytes())
+                icon = "school-tools"
+        except OSError:
+            pass
         entry = "\n".join([
             "[Desktop Entry]",
             "Type=Application",
             "Name=School Tools",
-            "Comment=Linux helpers for school (Wi-Fi setup and more)",
-            "Exec=%s %s" % (desktop_exec_quote(sys.executable), desktop_exec_quote(str(APP_DIR / "school-tools.py"))),
-            "Icon=%s" % first_icon("applications-system", "preferences-system", "system-run"),
+            "Comment=Linux helpers for school: Wi-Fi, school apps, OneDrive, Minecraft Education and more",
+            "Exec=%s" % command,
+            "Icon=%s" % icon,
             "Terminal=false",
-            "Categories=Utility;Settings;",
+            "Categories=Utility;",
             "",
         ])
         try:

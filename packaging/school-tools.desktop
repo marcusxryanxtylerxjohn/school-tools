@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=School Tools
+Comment=Linux helpers for school: Wi-Fi, school apps, OneDrive, Minecraft Education and more
+Exec=school-tools
+Icon=school-tools
+Terminal=false
+Categories=Utility;
+Keywords=school;wifi;onedrive;minecraft;fonts;

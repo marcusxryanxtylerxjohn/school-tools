@@ -1,0 +1,9 @@
+#!/bin/sh
+# School Tools AppImage: runs the app with this computer's own Python and GTK
+HERE="$(dirname "$(readlink -f "$0")")"
+if ! command -v python3 >/dev/null 2>&1; then
+  msg="School Tools needs Python 3, which isn't installed. Install the python3 package, then open it again."
+  zenity --error --text "$msg" 2>/dev/null || kdialog --error "$msg" 2>/dev/null || echo "$msg" >&2
+  exit 1
+fi
+exec python3 "$HERE/usr/share/school-tools/school-tools.py" "$@"

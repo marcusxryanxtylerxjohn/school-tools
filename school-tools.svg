@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- School Tools: a plain toolbox -->
+  <path d="M24 20v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none" stroke="#3b5878" stroke-width="4"/>
+  <rect x="6" y="20" width="52" height="34" rx="4" fill="#4f7aa6"/>
+  <rect x="6" y="31" width="52" height="4" fill="#3b5878"/>
+  <rect x="27.5" y="28" width="9" height="10" rx="1.5" fill="#e9eef3"/>
+</svg>

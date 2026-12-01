@@ -3,8 +3,8 @@ SCHOOL TOOLS
 
 Made for HSHS students using Linux. Little helpers for school, in one window. No terminal needed.
 
-Newest version: https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest
-(download school-tools.zip from there). Already have it? Use "Update School Tools" in the app.
+Download: https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest
+(see "GETTING IT" below for which file). Already have it? Use "Update School Tools" in the app.
 
 Right now it has:
   - School Wi-Fi           connects your laptop to WIRELESS-5 / WIRELESS-2.4 with your school login
@@ -23,8 +23,29 @@ Right now it has:
   - Update School Tools    gets the newest version of School Tools
 
 
-HOW TO OPEN IT
---------------
+GETTING IT
+----------
+From the download page above, pick ONE:
+
+  Ubuntu, Linux Mint, Debian, Pop!_OS, Zorin   ->  school-tools.deb
+  Fedora, openSUSE                             ->  school-tools.rpm
+      Double-click it, click Install (it asks for your password once). It's then in your app menu
+      as "School Tools", and it installs the GTK parts it needs by itself.
+      (Terminal way: sudo apt install ./school-tools.deb   or   sudo dnf install ./school-tools.rpm)
+
+  Any distro, one file, no password           ->  school-tools-x86_64.AppImage
+                                                   (school-tools-aarch64.AppImage on ARM laptops)
+      Right-click it > Properties > Permissions > tick "Allow executing file as program" (or in a
+      terminal: chmod +x school-tools-*.AppImage), then double-click it. Click "Add to applications
+      menu" so it's in your app menu. Keep it somewhere you won't delete (not Downloads).
+      It uses your laptop's own Python and GTK, which most desktops have. If it won't start at all,
+      run it from a terminal with  --appimage-extract-and-run  after its name.
+
+  Anything else (Arch, Gentoo, NixOS...)      ->  school-tools.zip  (see HOW TO OPEN IT below)
+
+
+HOW TO OPEN IT (the zip)
+------------------------
 1. Put school-tools.zip in your Home folder (somewhere you'll keep it, not Downloads).
 2. Right-click it and pick "Extract Here" / "Extract archive here" / "Extract".
    You get a folder called school-tools.

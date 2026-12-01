@@ -1,0 +1,38 @@
+# The .deb and .rpm (built by packaging/build.sh, which sets VERSION and APP_STAGE)
+name: school-tools
+arch: all
+platform: linux
+version: ${VERSION}
+version_schema: none
+release: 1
+section: utils
+priority: optional
+maintainer: marcusxryanxtylerxjohn <142017902+marcusxryanxtylerxjohn@users.noreply.github.com>
+description: |-
+  Linux helpers for school, in one window.
+  Made for HSHS students: school Wi-Fi, school apps, OneDrive, Minecraft Education,
+  document fonts, internet check, website-warning fix, battery health and system info.
+homepage: https://github.com/marcusxryanxtylerxjohn/school-tools
+contents:
+  - src: ${APP_STAGE}
+    dst: /usr/share/school-tools
+    type: tree
+  - src: packaging/school-tools
+    dst: /usr/bin/school-tools
+    file_info:
+      mode: 0755
+  - src: packaging/school-tools.desktop
+    dst: /usr/share/applications/school-tools.desktop
+  - src: school-tools.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/school-tools.svg
+overrides:
+  deb:
+    depends: [python3, python3-gi, gir1.2-gtk-3.0]
+    recommends: [network-manager, curl, libnss3-tools, fontconfig]
+  rpm:
+    # works on Fedora and openSUSE, whose package names differ
+    depends:
+      - python3
+      - (python3-gobject or python3-gobject-Gdk)
+      - (gtk3 or typelib-1_0-Gtk-3_0)
+    recommends: [curl]
