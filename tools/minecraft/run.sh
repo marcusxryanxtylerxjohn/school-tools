@@ -17,6 +17,31 @@ status() { if [ "$GUI" = 1 ]; then printf '@status %s\n' "$*"; else printf '>> %
 fail()   { if [ "$GUI" = 1 ]; then printf '@status %s\n' "$1"; else printf '\nERROR: %s\n' "$1" >&2; fi; shift; for l in "$@"; do say "$l"; done; exit 1; }
 have()   { command -v "$1" >/dev/null 2>&1; }
 
+# The runtime EduLauncher needs from Flathub (keep in sync with the EduLauncher manifest)
+RUNTIME="org.kde.Platform//6.10"
+FLATHUB_URL="https://dl.flathub.org/repo/flathub.flatpakrepo"
+
+# Can this laptop download from $1? 0 = yes, 1 = the school's web filter is in the way, 2 = can't reach it.
+# School Wi-Fi's filter re-signs secure connections with its own certificate, which downloads (and Flatpak)
+# don't trust, so they fail or sit at 0 MB forever. Only asks for the headers, so it's quick.
+check_reach() {
+  have curl || return 0
+  curl -sSI -L -o /dev/null --connect-timeout 15 -m 30 "$1" 2>/dev/null && return 0
+  # -k only to read who signed the connection, nothing is downloaded or trusted
+  if curl -skv -I -m 15 -o /dev/null "$1" 2>&1 | grep -i -E '^\*[[:space:]]+issuer:' \
+       | grep -q -i -E 'School Internet Gateway|Department of Education'; then
+    return 1
+  fi
+  return 2
+}
+school_wifi_fail() {
+  fail "School Wi-Fi blocks this download. Install it at home or on a phone hotspot instead." \
+    "The school's web filter checks secure connections in a way that downloads from $1 don't accept." \
+    "Once it's installed, Minecraft itself works on school Wi-Fi." \
+    "Or: get edulauncher-$arch.flatpak from a friend (e.g. on a USB stick), put it in your Downloads folder" \
+    "and run this again. It still needs the shared parts from Flathub once, so that part has to be at home."
+}
+
 ACTION="${TOOL_ACTION:-install}"
 CHOICE="${TOOL_ARCH:-auto}"
 SCHOOL_FIX="${TOOL_SCHOOLFIX:-1}"
@@ -90,27 +115,63 @@ bundle=""
 for candidate in "$HOME/Downloads/$file_name" "$HERE/$file_name"; do
   [ -s "$candidate" ] && { bundle="$candidate"; say "Using $candidate"; break; }
 done
+
+# --- Check the downloads can get through before starting (school Wi-Fi can't) ---
+if ! flatpak info "$RUNTIME" >/dev/null 2>&1; then
+  status "Checking the connection to Flathub..."
+  check_reach "$FLATHUB_URL"
+  case $? in
+    1) school_wifi_fail "Flathub" ;;
+    2) fail "Can't reach Flathub (where the shared parts come from)." \
+         "Check the internet works (try the Internet check tool) and try again." ;;
+  esac
+fi
+
 if [ -z "$bundle" ]; then
   [ "$GITHUB_OWNER" != "__GITHUB_OWNER__" ] || fail "This copy of School Tools doesn't know where to download from yet." \
     "Put $file_name in your Downloads folder and try again."
   cache="$HOME/.cache/school-tools"; mkdir -p "$cache"
   bundle="$cache/$file_name"; url="$RELEASE_URL/$file_name"
   have curl || have wget || fail "This needs curl or wget to download, and neither is installed."
+  status "Checking the connection to GitHub..."
+  check_reach "$url"
+  case $? in
+    1) school_wifi_fail "GitHub" ;;
+    2) fail "Can't reach GitHub, where the launcher downloads from." \
+         "Check the internet works (try the Internet check tool) and try again." "Download link: $url" ;;
+  esac
   total=""
   have curl && total=$(curl -sSIL -m 20 "$url" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-length:" {n=$2} END {print n}')
   status "Downloading the launcher..."
-  if have curl; then curl -sSfL -o "$bundle.part" "$url" & else wget -q -O "$bundle.part" "$url" & fi
-  dl=$!
+  rm -f "$bundle.part"
+  # Give up if it stalls (under 10 KB/s for a minute) instead of waiting forever
+  if have curl; then
+    curl -sSfL --connect-timeout 20 --speed-limit 10240 --speed-time 60 --retry 2 --retry-delay 3 -o "$bundle.part" "$url" &
+  else
+    wget -q --timeout=60 --tries=3 -O "$bundle.part" "$url" &
+  fi
+  dl=$!; dl_start=$(date +%s)
   while kill -0 "$dl" 2>/dev/null; do
     sleep 2
     got=$(stat -c %s "$bundle.part" 2>/dev/null || echo 0)
-    if [ -n "$total" ] && [ "$total" -gt 0 ]; then
-      status "Downloading the launcher... $((got * 100 / total))% of $((total / 1048576)) MB"
+    if [ "$got" -eq 0 ]; then
+      status "Downloading the launcher... waiting for GitHub to start sending ($(( $(date +%s) - dl_start ))s)"
+    elif [ -n "$total" ] && [ "$total" -gt 0 ]; then
+      status "Downloading the launcher... $((got * 100 / total))% ($((got / 1048576)) of $((total / 1048576)) MB)"
+    elif [ "$got" -lt 1048576 ]; then
+      status "Downloading the launcher... $((got / 1024)) KB"
     else
       status "Downloading the launcher... $((got / 1048576)) MB"
     fi
   done
-  wait "$dl" || { rm -f "$bundle.part"; fail "The download failed." "Check the internet works (try the Internet check tool) and try again." "Download link: $url"; }
+  if ! wait "$dl"; then
+    rm -f "$bundle.part"
+    fail "The download failed or got stuck." \
+      "On school Wi-Fi, try at home or on a phone hotspot instead." \
+      "Otherwise check the internet works (try the Internet check tool) and try again." \
+      "Or get edulauncher-$arch.flatpak from a friend, put it in your Downloads folder and run this again." \
+      "Download link: $url"
+  fi
   mv -f "$bundle.part" "$bundle"
 fi
 
@@ -127,7 +188,8 @@ done
 if ! wait "$inst"; then
   tr '\r' '\n' < "$log" | grep -v -E '^\s*$' | tail -15
   rm -f "$log"
-  fail "Installing failed. See the details below."
+  fail "Installing failed. See the details below." \
+    "If it mentions certificates, SSL or TLS and you're on school Wi-Fi: install it at home or on a hotspot."
 fi
 rm -f "$log"
 say "Installed $APP."

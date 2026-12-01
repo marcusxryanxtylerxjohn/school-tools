@@ -151,6 +151,8 @@ MINECRAFT EDUCATION
 Installs EduLauncher, which runs the Android version of Minecraft Education on Linux, with the
 school sign-in and multiplayer fixes already in it. It needs Flatpak (it tells you how to get it
 on your distro, NixOS included) and about 3.5 GB free. No admin password needed.
+- Install it at HOME or on a phone hotspot, not on school Wi-Fi: the school's web filter blocks the
+  downloads (it tells you if that's the problem). Once installed, the game works on school Wi-Fi.
 - "Laptop type": leave it on "Detect automatically" unless you know what you're doing.
 - It only downloads the launcher (about 100 MB, plus about 1 GB of shared parts the first time).
   The game itself downloads from Google Play the first time you open it, and you sign in with
