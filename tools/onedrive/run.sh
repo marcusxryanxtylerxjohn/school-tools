@@ -300,6 +300,26 @@ if [ "$ACTION" = remove ]; then
   exit 0
 fi
 
+if [ "$ACTION" = update ]; then
+  [ -f "$STATE" ] || ours || fail "OneDrive isn't set up by School Tools yet. Choose \"Set up OneDrive\" first."
+  if [ "$(state_get built)" != 1 ]; then
+    c="$(state_get client)"
+    status "Your OneDrive client came with your system${c:+ ($c, version $(version_of "$c"))}, so it updates with your normal system updates."
+    exit 0
+  fi
+  have_v="$(version_of "$BIN")"
+  if version_ge "$have_v" "$OD_VERSION"; then
+    status "The OneDrive client is up to date ($have_v)."
+    say "Newer clients come with School Tools updates: try \"Update School Tools\" first, then this again."
+    exit 0
+  fi
+  say "Updating the OneDrive client from ${have_v:-an unknown version} to $OD_VERSION."
+  build_client                       # replaces ~/.local/bin/onedrive; syncing keeps going meanwhile
+  stop_sync; start_sync "$BIN"
+  status "Updated the OneDrive client to $OD_VERSION. It's syncing again."
+  exit 0
+fi
+
 if [ "$ACTION" = signin ]; then
   ours || { [ -f "$CONF" ] && fail "OneDrive on this laptop was set up some other way, so sign in with that." ; fail "OneDrive isn't set up yet. Choose \"Set up OneDrive\" first."; }
   client="$(find_client)" || fail "The OneDrive client is missing. Choose \"Set up OneDrive\" to put it back."
@@ -331,6 +351,9 @@ if ours; then
     client="$(find_client)" || client=""
     if [ -n "$client" ]; then
       [ "$current" = "$SYNC_DIR" ] || say "(It stays in $current. To move it: Remove, move the folder, then set up again.)"
+      if [ "$(state_get built)" = 1 ] && ! version_ge "$(version_of "$BIN")" "$OD_VERSION"; then
+        say "A newer OneDrive client ($OD_VERSION) is available: choose \"Update the OneDrive client\"."
+      fi
       stop_sync; start_sync "$client"
       status "OneDrive is already set up, syncing to $current."
       exit 0

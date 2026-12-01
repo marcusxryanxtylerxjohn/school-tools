@@ -9,6 +9,7 @@
     {"id": "action", "label": "What to do", "type": "choice", "options": [
       {"value": "install", "label": "Set up OneDrive"},
       {"value": "signin", "label": "Sign in again (if it stopped syncing)"},
+      {"value": "update", "label": "Update the OneDrive client"},
       {"value": "remove", "label": "Remove it (your files stay)"}
     ]},
     {"id": "folder", "label": "Put the OneDrive folder in", "type": "folder", "default": "~"}

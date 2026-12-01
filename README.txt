@@ -4,7 +4,7 @@ SCHOOL TOOLS
 Made for HSHS students using Linux. Little helpers for school, in one window. No terminal needed.
 
 Newest version: https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest
-(download school-tools.zip from there)
+(download school-tools.zip from there). Already have it? Use "Update School Tools" in the app.
 
 Right now it has:
   - School Wi-Fi           connects your laptop to WIRELESS-5 / WIRELESS-2.4 with your school login
@@ -20,6 +20,7 @@ Right now it has:
   - Battery health         how worn out your battery is (changes nothing)
   - System info            the details someone needs to help you, with a Copy button
                            (leaves out your name, the laptop's name, serials, network names)
+  - Update School Tools    gets the newest version of School Tools
 
 
 HOW TO OPEN IT
@@ -155,6 +156,8 @@ Good to know:
 - Deleting a file in the folder deletes it from OneDrive too, just like on Windows.
 - It checks for changes every few minutes, and stops downloading before your disk gets full.
 - Stopped syncing (e.g. after changing your school password)? Choose "Sign in again".
+- "Update the OneDrive client" builds a newer client when School Tools comes with one (after
+  "Update School Tools"). Setting it up again also tells you when there's a newer one.
 - If it says build tools are missing, it shows the one command to install them, then click Apply again.
 - "Remove it" stops syncing and signs out, but never deletes your files.
 - If OneDrive was already set up on your laptop some other way, it leaves that alone.
@@ -197,6 +200,19 @@ the browser. Doing this lets the school read your secure browsing WHILE you're o
 (it can't see anything on other networks). Pick "Remove the school certificate" to undo it.
 If it says certutil is missing, it shows the one command to install it.
 If Minecraft Education (EduLauncher) is installed, it also fixes its multiplayer on school Wi-Fi.
+
+
+UPDATING
+--------
+Open School Tools, pick "Update School Tools" and click "Check for updates". If there's a newer
+version it downloads it and swaps it in, then close School Tools and open it again.
+- Everything the tools set up (Wi-Fi, OneDrive, fonts, Minecraft...) stays as it is, and so do
+  tools you added yourself in tools/.
+- Do it at home or on a hotspot: school Wi-Fi blocks the download.
+- Minecraft Education: run its installer again ("Install or update") for the newest launcher.
+- OneDrive: "Update the OneDrive client" in the OneDrive tool.
+- By hand: download the new school-tools.zip, delete the old school-tools folder and extract the new
+  one in the same place.
 
 
 ADDING A NEW TOOL (for whoever makes them)

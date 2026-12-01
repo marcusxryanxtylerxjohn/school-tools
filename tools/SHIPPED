@@ -1,0 +1,12 @@
+# Tool folders that come with School Tools. "Update School Tools" keeps any other folder in tools/
+# (tools people made themselves). Add new built-in tools here.
+battery
+fonts
+minecraft
+netcheck
+onedrive
+schoolapps
+schoolcert
+sysinfo
+update
+wifi

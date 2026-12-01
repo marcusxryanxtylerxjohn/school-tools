@@ -15,6 +15,7 @@ for people who'd rather not use the terminal.
 | Internet check | Says in plain words why the internet isn't working (changes nothing) |
 | Fix website warnings | Adds the school web filter's certificate to your browsers (and can remove it) |
 | Battery health | How worn out your battery is |
+| Update School Tools | Gets the newest version of School Tools from here, keeping everything you set up |
 | System info | The details someone needs to help you, without personal info |
 
 Runs as your normal user, no admin password. Needs Python 3 and GTK 3 (if they're missing it tells you the

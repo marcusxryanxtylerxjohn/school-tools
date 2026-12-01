@@ -1,0 +1,9 @@
+{
+  "name": "Update School Tools",
+  "description": "Checks for a newer version of School Tools and installs it. Everything the tools already set up (Wi-Fi, OneDrive, fonts, Minecraft...) stays as it is, and so do tools you added yourself.",
+  "icon": "system-software-update",
+  "script": "run.sh",
+  "button": "Check for updates",
+  "order": 90,
+  "inputs": []
+}
