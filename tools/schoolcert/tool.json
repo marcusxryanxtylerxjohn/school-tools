@@ -1,0 +1,16 @@
+{
+  "name": "Fix website warnings",
+  "description": "On school Wi-Fi, the school's web filter checks secure (HTTPS) websites, so browsers show security warnings. This adds the school's certificate to your browsers so the warnings stop. It also lets the school read your secure browsing while you're on school Wi-Fi, so you can remove it here anytime.",
+  "icon": "security-medium",
+  "script": "run.sh",
+  "button": "Apply",
+  "order": 30,
+  "show_details": true,
+  "inputs": [
+    {"id": "action", "label": "What to do", "type": "choice", "options": [
+      {"value": "install", "label": "Add the school certificate"},
+      {"value": "remove", "label": "Remove the school certificate"}
+    ]},
+    {"id": "consent", "label": "I understand the school can see my secure browsing while I'm on school Wi-Fi", "type": "check"}
+  ]
+}

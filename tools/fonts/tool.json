@@ -1,0 +1,15 @@
+{
+  "name": "Document fonts",
+  "description": "Teachers' Word and PowerPoint files use Microsoft fonts like Calibri and Arial. Without them, LibreOffice swaps in fonts of a different size, so lines wrap differently and pages shift. This installs free fonts with exactly the same letter sizes, so documents keep their layout. Just for you, no admin password.",
+  "icon": "preferences-desktop-font",
+  "script": "run.sh",
+  "button": "Apply",
+  "order": 35,
+  "show_details": true,
+  "inputs": [
+    {"id": "action", "label": "What to do", "type": "choice", "options": [
+      {"value": "install", "label": "Install the fonts"},
+      {"value": "remove", "label": "Remove them"}
+    ]}
+  ]
+}

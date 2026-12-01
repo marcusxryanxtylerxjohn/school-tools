@@ -1,0 +1,172 @@
+SCHOOL TOOLS
+============
+
+Made for HSHS students using Linux. Little helpers for school, in one window. No terminal needed.
+
+Newest version: https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest
+(download school-tools.zip from there)
+
+Right now it has:
+  - School Wi-Fi           connects your laptop to WIRELESS-5 / WIRELESS-2.4 with your school login
+  - School apps            puts Outlook, Teams, OneNote, OneDrive, Word/PowerPoint/Excel, Connect and
+                           Compass in your app menu, each opening like a normal app
+  - Minecraft Education    installs Minecraft Education for Linux (Intel/AMD or ARM laptops)
+  - Document fonts         makes teachers' Word files keep their layout in LibreOffice
+                           (free look-alikes of Calibri, Cambria, Georgia, Arial, Times New Roman)
+  - Internet check        internet not working? tells you why, in plain words (changes nothing)
+  - Fix website warnings   stops security warnings on school Wi-Fi by adding the school's
+                           certificate to your browsers (and can remove it again)
+  - Battery health         how worn out your battery is (changes nothing)
+  - System info            the details someone needs to help you, with a Copy button
+                           (leaves out your name, the laptop's name, serials, network names)
+
+
+HOW TO OPEN IT
+--------------
+1. Put school-tools.zip in your Home folder (somewhere you'll keep it, not Downloads).
+2. Right-click it and pick "Extract Here" / "Extract archive here" / "Extract".
+   You get a folder called school-tools.
+3. Open it the way your desktop likes (below).
+4. Click "Add to applications menu" at the bottom. After that it's in your app menu like any
+   other app, and you never need the steps above again.
+
+Which desktop do I have? If you don't know, it's usually: Ubuntu, Fedora, Pop!_OS = GNOME;
+Kubuntu, KDE neon, EndeavourOS, Fedora KDE, openSUSE = KDE; Linux Mint = Cinnamon;
+Xubuntu = XFCE.
+
+  KDE Plasma           Double-click "School Tools". If it asks whether to run it, say yes
+                       ("Execute" / "Continue").
+  XFCE, Cinnamon,      Double-click "School Tools". If it says "Untrusted application launcher",
+  MATE                 pick "Launch Anyway" (or "Mark Executable" / "Trust and Launch").
+  GNOME                Double-clicking doesn't work (GNOME doesn't run launchers from folders).
+                       Open the Terminal app once and type:
+                           python3 ~/school-tools/school-tools.py
+                       (On Ubuntu you can also right-click inside the folder, pick
+                       "Open in Terminal" and type:  python3 school-tools.py)
+  Anything else        Same as GNOME: open a terminal and type the command above.
+  (i3, Sway, Hyprland,
+  COSMIC, ...)
+
+No "Extract" when you right-click the zip? Open a terminal in your Home folder and type:
+    unzip school-tools.zip
+(or, if unzip isn't installed:  python3 -m zipfile -e school-tools.zip .  )
+
+
+IF IT SAYS GTK IS MISSING
+-------------------------
+School Tools needs GTK for Python. Most desktops have it already. If not, the message tells you
+the command for your distro. Here they all are. Type it in a terminal, enter your password,
+then open School Tools again:
+
+  Ubuntu / Kubuntu / Mint / Debian / Pop!_OS / Zorin:
+                         sudo apt install python3-gi gir1.2-gtk-3.0
+  Fedora:                sudo dnf install python3-gobject gtk3
+  Arch / EndeavourOS / Manjaro / CachyOS:
+                         sudo pacman -S --needed python-gobject gtk3
+  openSUSE:              sudo zypper install python3-gobject-Gdk typelib-1_0-Gtk-3_0
+  Gentoo:                sudo emerge --ask dev-python/pygobject x11-libs/gtk+:3
+                         (use doas instead of sudo if that's what you have)
+  Void:                  sudo xbps-install python3-gobject gtk+3
+  Alpine / postmarketOS: doas apk add py3-gobject3 gtk+3.0
+  NixOS:                 no install needed, run it like this from the school-tools folder:
+                         nix-shell -p gtk3 gobject-introspection 'python3.withPackages (p: [ p.pygobject3 ])' --run 'python3 school-tools.py'
+                         (not tested yet)
+
+
+TRYING IT ON A LIVE USB
+-----------------------
+A live USB (booting Linux off a USB stick without installing it) forgets everything when you
+shut down: apps you installed, School Tools' changes, saved Wi-Fi, downloads. Good for testing,
+but you set everything up again each time you boot it.
+- sudo doesn't ask for a password on most live USBs.
+- On an Arch-based live USB (EndeavourOS, Manjaro...) use  sudo pacman -Sy python-gobject gtk3
+  (with -Sy) if GTK is missing, because the live USB's package list is out of date.
+- The Minecraft installer probably won't fit: a live USB keeps everything in RAM.
+- Don't click "Install" on the live USB's desktop unless you want to replace what's on the laptop.
+
+
+SCHOOL WI-FI
+------------
+Type your school username (like firstname.lastname) and password, click "Set up Wi-Fi".
+- Your password is only saved on your own laptop.
+- If it doesn't connect but your password is right, it may have EXPIRED. It can still work on
+  Outlook/Teams but not on Wi-Fi. Log into a school computer to change it, then try again.
+- Don't keep retrying with a wrong password, the school can lock your account for a while.
+
+
+SCHOOL APPS
+-----------
+Tick the ones you want, type your school's Compass address (like yourschool.compass.education),
+click Apply. They show up in your app menu under Office and Education. If Chrome, Chromium,
+Brave, Edge or Vivaldi is installed, each opens in its own app window; with only Firefox they
+open in a new Firefox window. Sign in once with your school account and it remembers you.
+
+
+DOCUMENT FONTS
+--------------
+Installs Carlito (= Calibri), Caladea (= Cambria), Gelasio (= Georgia) and, if your laptop doesn't
+have them, Liberation Sans/Serif/Mono (= Arial, Times New Roman, Courier New). They have exactly the
+same letter sizes as the Microsoft fonts, so documents don't reflow. Restart LibreOffice afterwards.
+All are free fonts (SIL Open Font License); the licences are in tools/fonts/files/.
+Newer Word files may use Aptos, which has no free look-alike yet.
+
+
+MINECRAFT EDUCATION
+-------------------
+Installs EduLauncher, which runs the Android version of Minecraft Education on Linux, with the
+school sign-in and multiplayer fixes already in it. It needs Flatpak (it tells you how to get it
+on your distro, NixOS included) and about 3.5 GB free. No admin password needed.
+- "Laptop type": leave it on "Detect automatically" unless you know what you're doing.
+- It only downloads the launcher (about 100 MB, plus about 1 GB of shared parts the first time).
+  The game itself downloads from Google Play the first time you open it, and you sign in with
+  your school account, so you need a Minecraft Education licence through your school.
+- Sharing on a USB stick: put edulauncher-x86_64.flatpak (or edulauncher-aarch64.flatpak for ARM)
+  in your Downloads folder and it uses that instead of downloading.
+- The launcher comes from: https://github.com/marcusxryanxtylerxjohn/EduLauncher (releases)
+- If it won't close:  flatpak kill io.github.sircreativezhlm.EduLauncher
+- The ARM version is new and less tested.
+
+
+FIX WEBSITE WARNINGS
+--------------------
+On school Wi-Fi the school's web filter checks secure (HTTPS) websites by re-signing them with
+its own certificate. Browsers that don't know that certificate show security warnings.
+This tool adds it to Firefox and Chrome-type browsers (normal, Snap or Flatpak), then you restart
+the browser. Doing this lets the school read your secure browsing WHILE you're on school Wi-Fi
+(it can't see anything on other networks). Pick "Remove the school certificate" to undo it.
+If it says certutil is missing, it shows the one command to install it.
+If Minecraft Education (EduLauncher) is installed, it also fixes its multiplayer on school Wi-Fi.
+
+
+ADDING A NEW TOOL (for whoever makes them)
+-----------------------------------------
+Make a folder in tools/ with two files:
+
+  tools/<name>/tool.json
+    {
+      "name": "Shown in the list",
+      "description": "One or two sentences shown above the form.",
+      "icon": "an icon name from the icon theme, e.g. network-wireless",
+      "script": "run.sh",
+      "button": "Text on the button",
+      "order": 20,
+      "inputs": [
+        {"id": "username", "label": "Username", "type": "text", "placeholder": "...", "required": true, "strip_spaces": true},
+        {"id": "password", "label": "Password", "type": "password", "required": true}
+      ]
+    }
+    "inputs" can be empty ([]) for tools that just need a button.
+    Input types:
+      "text", "password"   a text box (password is hidden, with a "Show password" box)
+      "check"              a tick box, value "1" or "0" ("required": true = must be ticked)
+      "choice"             a drop-down: "options": [{"value": "a", "label": "Option A"}, ...]
+    "show_details": true opens the Details box after a successful run (for report-style tools).
+
+  tools/<name>/run.sh   (or run.py)
+    - Each input arrives as an environment variable: TOOL_USERNAME, TOOL_PASSWORD, ...
+    - TOOL_GUI=1 is set when it runs from the app.
+    - Print "@status Some message" to change the status line; everything else goes to Details.
+    - Exit 0 = success (green), anything else = failed (shows Details).
+    - It runs as the normal user, not root.
+
+The app finds new tool folders by itself the next time it opens.

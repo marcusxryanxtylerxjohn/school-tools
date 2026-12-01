@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=School Tools
+Comment=Linux helpers for school (Wi-Fi setup and more)
+Exec=sh -c "exec python3 \\"\\$(dirname \\"\\$1\\")/school-tools.py\\"" sh %k
+Icon=applications-system
+Terminal=false
+Categories=Utility;

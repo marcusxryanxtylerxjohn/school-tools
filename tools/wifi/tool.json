@@ -1,0 +1,12 @@
+{
+  "name": "School Wi-Fi",
+  "description": "Connects this laptop to the school Wi-Fi (WIRELESS-5 and WIRELESS-2.4) with your school login. Your password is only saved on this laptop.",
+  "icon": "network-wireless",
+  "script": "run.sh",
+  "button": "Set up Wi-Fi",
+  "order": 10,
+  "inputs": [
+    {"id": "username", "label": "Username", "type": "text", "placeholder": "firstname.lastname", "required": true, "strip_spaces": true},
+    {"id": "password", "label": "Password", "type": "password", "required": true}
+  ]
+}

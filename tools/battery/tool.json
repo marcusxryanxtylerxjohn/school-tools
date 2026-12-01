@@ -1,0 +1,10 @@
+{
+  "name": "Battery health",
+  "description": "Shows how worn out your battery is, how many charge cycles it's done, and how it's doing right now. It doesn't change anything.",
+  "icon": "battery",
+  "script": "run.sh",
+  "button": "Check battery",
+  "order": 40,
+  "show_details": true,
+  "inputs": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "System info",
+  "description": "Collects the details someone needs to help you with your laptop (system, model, CPU, memory, graphics, Wi-Fi card, disk space). It leaves out personal things like your name and network names.",
+  "icon": "computer",
+  "script": "run.sh",
+  "button": "Collect info",
+  "order": 50,
+  "show_details": true,
+  "inputs": []
+}

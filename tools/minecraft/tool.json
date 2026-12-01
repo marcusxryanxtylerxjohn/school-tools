@@ -1,0 +1,21 @@
+{
+  "name": "Minecraft Education",
+  "description": "Installs Minecraft Education for Linux (EduLauncher), with the school sign-in and multiplayer fixes. It downloads only the launcher; the game itself comes from Google Play when you first open it, and you sign in with your school account. Needs Flatpak and about 3.5 GB of space.",
+  "icon": "applications-games",
+  "script": "run.sh",
+  "button": "Apply",
+  "order": 15,
+  "show_details": true,
+  "inputs": [
+    {"id": "action", "label": "What to do", "type": "choice", "options": [
+      {"value": "install", "label": "Install or update"},
+      {"value": "remove", "label": "Remove (keeps your worlds)"}
+    ]},
+    {"id": "arch", "label": "Laptop type", "type": "choice", "options": [
+      {"value": "auto", "label": "Detect automatically (recommended)"},
+      {"value": "x86_64", "label": "Intel / AMD (x86_64)"},
+      {"value": "aarch64", "label": "ARM (arm64 / aarch64)"}
+    ]},
+    {"id": "schoolfix", "label": "Make multiplayer work on school Wi-Fi (trusts the school's web filter, for Minecraft only)", "type": "check", "default": true}
+  ]
+}

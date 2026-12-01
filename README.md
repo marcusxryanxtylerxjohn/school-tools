@@ -1,0 +1,23 @@
+# School Tools
+
+Made for **HSHS students** using Linux on their laptops: little helpers for school, in one plain window,
+for people who'd rather not use the terminal.
+
+**[Download school-tools.zip](https://github.com/marcusxryanxtylerxjohn/school-tools/releases/latest/download/school-tools.zip)**, extract it, then follow "How to open it" in [README.txt](README.txt).
+
+| Tool | What it does |
+|---|---|
+| School Wi-Fi | Connects to WIRELESS-5 / WIRELESS-2.4 with your school login, certificate included |
+| School apps | Outlook, Teams, OneNote, OneDrive, Word, PowerPoint, Excel, Connect and Compass in your app menu |
+| Minecraft Education | Installs [EduLauncher](https://github.com/marcusxryanxtylerxjohn/EduLauncher) (Intel/AMD or ARM) with the school fixes |
+| Document fonts | Free fonts with the same sizes as Calibri, Cambria, Georgia, Arial, Times New Roman |
+| Internet check | Says in plain words why the internet isn't working (changes nothing) |
+| Fix website warnings | Adds the school web filter's certificate to your browsers (and can remove it) |
+| Battery health | How worn out your battery is |
+| System info | The details someone needs to help you, without personal info |
+
+Runs as your normal user, no admin password. Needs Python 3 and GTK 3 (if they're missing it tells you the
+command for your distro). Tested on Gentoo, Fedora and EndeavourOS.
+
+Each tool is a folder in `tools/` with a `tool.json` and a `run.sh`. README.txt explains how to add one.
+The fonts in `tools/fonts/files/` are under their own licences (SIL Open Font License), included next to them.

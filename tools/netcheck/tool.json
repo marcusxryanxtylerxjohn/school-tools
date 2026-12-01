@@ -1,0 +1,10 @@
+{
+  "name": "Internet check",
+  "description": "Internet not working? This checks your connection step by step and tells you what's wrong in plain words. It doesn't change anything.",
+  "icon": "network-workgroup",
+  "script": "run.sh",
+  "button": "Check",
+  "order": 20,
+  "show_details": true,
+  "inputs": []
+}
