@@ -69,6 +69,8 @@ jobs:
           sudo apt-get install -y ./school-tools.deb
           school-tools --version | tee version.txt
           grep -q '(deb)' version.txt
+          dpkg-query -W school-tools | tee pkg.txt
+          grep -q "$(tr -d '[:space:]' < /usr/share/school-tools/VERSION)-1" pkg.txt
           test -f /usr/share/applications/school-tools.desktop
           test -x /usr/share/school-tools/tools/wifi/run.sh
           python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk; print("GTK", Gtk.get_major_version(), Gtk.get_minor_version())'

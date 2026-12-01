@@ -1,4 +1,4 @@
-# The .deb and .rpm (built by packaging/build.sh, which sets VERSION and APP_STAGE)
+# The .deb and .rpm (built by packaging/build.sh, which sets VERSION and stages the app in build/app-pkg)
 name: school-tools
 arch: all
 platform: linux
@@ -14,7 +14,7 @@ description: |-
   document fonts, internet check, website-warning fix, battery health and system info.
 homepage: https://github.com/marcusxryanxtylerxjohn/school-tools
 contents:
-  - src: ${APP_STAGE}
+  - src: build/app-pkg
     dst: /usr/share/school-tools
     type: tree
   - src: packaging/school-tools

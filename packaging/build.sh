@@ -55,8 +55,9 @@ EOF
 
 for fmt in deb rpm; do
   echo "==> $fmt"
-  copy_app "$STAGE/app-$fmt" "$fmt"
-  VERSION="$VERSION" APP_STAGE="$STAGE/app-$fmt" "$NFPM" package --config packaging/nfpm.yaml \
+  rm -rf "$STAGE/app-pkg"
+  copy_app "$STAGE/app-pkg" "$fmt"
+  VERSION="$VERSION" "$NFPM" package --config packaging/nfpm.yaml \
     --packager "$fmt" --target "$DIST/school-tools.$fmt"
 done
 
