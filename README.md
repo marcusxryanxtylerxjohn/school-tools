@@ -9,6 +9,7 @@ for people who'd rather not use the terminal.
 |---|---|
 | School Wi-Fi | Connects to WIRELESS-5 / WIRELESS-2.4 with your school login, certificate included |
 | School apps | Outlook, Teams, OneNote, OneDrive, Word, PowerPoint, Excel, Connect and Compass in your app menu |
+| OneDrive | Keeps your school OneDrive in a folder on your laptop (uses [OneDrive Client for Linux](https://github.com/abraunegg/onedrive)), browser sign-in |
 | Minecraft Education | Installs [EduLauncher](https://github.com/marcusxryanxtylerxjohn/EduLauncher) (Intel/AMD or ARM) with the school fixes |
 | Document fonts | Free fonts with the same sizes as Calibri, Cambria, Georgia, Arial, Times New Roman |
 | Internet check | Says in plain words why the internet isn't working (changes nothing) |

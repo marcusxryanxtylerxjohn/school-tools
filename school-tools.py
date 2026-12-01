@@ -120,6 +120,20 @@ class ToolPage(Gtk.Box):
                 self.fields.append((field, combo))
                 row += 1
                 continue
+            if kind == "folder":
+                chooser = Gtk.FileChooserButton(title=field.get("label", field["id"]),
+                                                action=Gtk.FileChooserAction.SELECT_FOLDER, hexpand=True)
+                start = os.path.expanduser(field.get("default", "~"))
+                if not os.path.isdir(start):
+                    start = str(Path.home())
+                chooser.set_current_folder(start)
+                chooser.set_filename(start)
+                label.set_mnemonic_widget(chooser)
+                grid.attach(label, 0, row, 1, 1)
+                grid.attach(chooser, 1, row, 1, 1)
+                self.fields.append((field, chooser))
+                row += 1
+                continue
             entry = Gtk.Entry(hexpand=True, activates_default=True)
             entry.set_placeholder_text(field.get("placeholder", ""))
             if field.get("type") == "password":
@@ -214,6 +228,12 @@ class ToolPage(Gtk.Box):
                     return
             elif kind == "choice":
                 value = widget.get_active_id() or ""
+            elif kind == "folder":
+                value = widget.get_filename() or widget.get_current_folder() or ""
+                if field.get("required") and not value:
+                    self.set_status("Choose %s first." % field.get("label", field["id"]).lower(), "error")
+                    widget.grab_focus()
+                    return
             else:
                 value = widget.get_text()
                 if field.get("strip_spaces"):

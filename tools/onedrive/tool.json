@@ -1,0 +1,16 @@
+{
+  "name": "OneDrive",
+  "description": "Keeps your school OneDrive in a folder on this laptop, like on Windows: change a file there and it uploads, new files download by themselves. Uses the free \"OneDrive Client for Linux\". You sign in with your school account in your browser. Just for you, no admin password (unless a build tool is missing, then it tells you the one command). The first setup builds the app, which takes a few minutes.",
+  "icon": "folder-remote",
+  "script": "run.sh",
+  "button": "Apply",
+  "order": 14,
+  "inputs": [
+    {"id": "action", "label": "What to do", "type": "choice", "options": [
+      {"value": "install", "label": "Set up OneDrive"},
+      {"value": "signin", "label": "Sign in again (if it stopped syncing)"},
+      {"value": "remove", "label": "Remove it (your files stay)"}
+    ]},
+    {"id": "folder", "label": "Put the OneDrive folder in", "type": "folder", "default": "~"}
+  ]
+}

@@ -10,6 +10,7 @@ Right now it has:
   - School Wi-Fi           connects your laptop to WIRELESS-5 / WIRELESS-2.4 with your school login
   - School apps            puts Outlook, Teams, OneNote, OneDrive, Word/PowerPoint/Excel, Connect and
                            Compass in your app menu, each opening like a normal app
+  - OneDrive               keeps your school OneDrive in a folder on your laptop, like on Windows
   - Minecraft Education    installs Minecraft Education for Linux (Intel/AMD or ARM laptops)
   - Document fonts         makes teachers' Word files keep their layout in LibreOffice
                            (free look-alikes of Calibri, Cambria, Georgia, Arial, Times New Roman)
@@ -137,6 +138,29 @@ Brave, Edge or Vivaldi is installed, each opens in its own app window; with only
 open in a new Firefox window. Sign in once with your school account and it remembers you.
 
 
+ONEDRIVE
+--------
+Keeps your school OneDrive in a folder on your laptop, like the OneDrive app on Windows: change or
+add a file in that folder and it uploads, new files from OneDrive download by themselves. It uses
+the free "OneDrive Client for Linux" (https://github.com/abraunegg/onedrive).
+1. Choose where the OneDrive folder goes (it makes a folder called OneDrive inside the one you pick;
+   your home folder is fine) and click Apply.
+2. The first time, it builds the app, which takes a few minutes. Do this at HOME or on a hotspot:
+   school Wi-Fi blocks the download.
+3. Your browser opens: sign in with your school Microsoft account (the one for Outlook/Teams).
+4. That's it. Everything downloads into the folder (the first time can take a while), it keeps
+   syncing in the background and starts by itself when you log in. The folder is in your file
+   manager's sidebar as "OneDrive".
+Good to know:
+- Deleting a file in the folder deletes it from OneDrive too, just like on Windows.
+- It checks for changes every few minutes, and stops downloading before your disk gets full.
+- Stopped syncing (e.g. after changing your school password)? Choose "Sign in again".
+- If it says build tools are missing, it shows the one command to install them, then click Apply again.
+- "Remove it" stops syncing and signs out, but never deletes your files.
+- If OneDrive was already set up on your laptop some other way, it leaves that alone.
+- On i3, Sway or Hyprland it can't start itself at login: it shows the line to add to your config.
+
+
 DOCUMENT FONTS
 --------------
 Installs Carlito (= Calibri), Caladea (= Cambria), Gelasio (= Georgia) and, if your laptop doesn't
@@ -197,6 +221,7 @@ Make a folder in tools/ with two files:
       "text", "password"   a text box (password is hidden, with a "Show password" box)
       "check"              a tick box, value "1" or "0" ("required": true = must be ticked)
       "choice"             a drop-down: "options": [{"value": "a", "label": "Option A"}, ...]
+      "folder"             a folder picker ("default": "~" starts in the home folder), value = the path
     "show_details": true opens the Details box after a successful run (for report-style tools).
 
   tools/<name>/run.sh   (or run.py)
