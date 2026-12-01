@@ -17,7 +17,8 @@ for people who'd rather not use the terminal.
 | System info | The details someone needs to help you, without personal info |
 
 Runs as your normal user, no admin password. Needs Python 3 and GTK 3 (if they're missing it tells you the
-command for your distro). Tested on Gentoo, Fedora and EndeavourOS.
+command for your distro). Tested on Gentoo, Fedora and EndeavourOS. Works on GNOME, KDE, XFCE, Cinnamon,
+MATE, and tiling window managers like Hyprland, Sway and i3 (README.txt has keybinds and window rules).
 
 Each tool is a folder in `tools/` with a `tool.json` and a `run.sh`. README.txt explains how to add one.
 The fonts in `tools/fonts/files/` are under their own licences (SIL Open Font License), included next to them.

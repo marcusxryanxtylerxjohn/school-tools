@@ -43,13 +43,48 @@ Xubuntu = XFCE.
                            python3 ~/school-tools/school-tools.py
                        (On Ubuntu you can also right-click inside the folder, pick
                        "Open in Terminal" and type:  python3 school-tools.py)
+  Hyprland, Sway, i3   See "TILING WINDOW MANAGERS" below.
   Anything else        Same as GNOME: open a terminal and type the command above.
-  (i3, Sway, Hyprland,
-  COSMIC, ...)
+  (COSMIC, ...)
 
 No "Extract" when you right-click the zip? Open a terminal in your Home folder and type:
     unzip school-tools.zip
 (or, if unzip isn't installed:  python3 -m zipfile -e school-tools.zip .  )
+
+
+TILING WINDOW MANAGERS (Hyprland, Sway, i3)
+-------------------------------------------
+School Tools works on all three (GTK 3 runs natively on Wayland and on X11). There's nothing to
+double-click, so start it from a terminal the first time:
+    python3 ~/school-tools/school-tools.py
+Click "Add to applications menu" and it shows up in launchers that read app entries: rofi -show drun,
+wofi, fuzzel, walker, tofi-drun. (Plain dmenu / dmenu_run doesn't read them; use a keybind instead.)
+
+Optional keybind and floating window, in your config file (Super+T, which is free in the default
+configs of all three):
+
+  Hyprland  (~/.config/hypr/hyprland.conf)
+      bind = $mainMod, T, exec, python3 ~/school-tools/school-tools.py
+      windowrule = float, class:^(school-tools)$
+      (older Hyprland versions: windowrulev2 instead of windowrule)
+
+  Sway  (~/.config/sway/config)
+      bindsym $mod+t exec python3 ~/school-tools/school-tools.py
+      for_window [app_id="school-tools"] floating enable
+
+  i3  (~/.config/i3/config)
+      bindsym $mod+t exec --no-startup-id python3 ~/school-tools/school-tools.py
+      for_window [class="(?i)school-tools"] floating enable
+
+Then reload the config (Hyprland does it by itself; Sway and i3: Super+Shift+C).
+
+Things that trip up minimal setups:
+- School Wi-Fi needs NetworkManager. If your Wi-Fi only runs on iwd (iwctl) or wpa_supplicant by
+  hand, that tool won't work; the other tools are fine.
+- Blank icons in the sidebar = no icon theme installed. Install adwaita-icon-theme or
+  papirus-icon-theme.
+- Plain/light look: that's the GTK theme. Set it (and dark mode) with nwg-look on Hyprland/Sway,
+  or lxappearance on i3.
 
 
 IF IT SAYS GTK IS MISSING
