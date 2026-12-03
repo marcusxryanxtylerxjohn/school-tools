@@ -1,6 +1,6 @@
 {
   "name": "Internet check",
-  "description": "Internet not working? This checks your connection step by step and tells you what's wrong in plain words. It doesn't change anything.",
+  "description": "Internet or school Wi-Fi not working? This checks your connection step by step and tells you what's wrong in plain words. It doesn't change anything. Details has the technical bits to send to whoever helps you.",
   "icon": "network-workgroup",
   "script": "run.sh",
   "button": "Check",

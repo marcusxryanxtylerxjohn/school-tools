@@ -14,7 +14,7 @@ Right now it has:
   - Minecraft Education    installs Minecraft Education for Linux (Intel/AMD or ARM laptops)
   - Document fonts         makes teachers' Word files keep their layout in LibreOffice
                            (free look-alikes of Calibri, Cambria, Georgia, Arial, Times New Roman)
-  - Internet check        internet not working? tells you why, in plain words (changes nothing)
+  - Internet check        internet not working or slow? tells you why, in plain words (changes nothing)
   - Fix website warnings   stops security warnings on school Wi-Fi by adding the school's
                            certificate to your browsers (and can remove it again)
   - Battery health         how worn out your battery is (changes nothing)
@@ -103,7 +103,7 @@ Then reload the config (Hyprland does it by itself; Sway and i3: Super+Shift+C).
 
 Things that trip up minimal setups:
 - School Wi-Fi needs NetworkManager. If your Wi-Fi only runs on iwd (iwctl) or wpa_supplicant by
-  hand, that tool won't work; the other tools are fine.
+  hand, School Wi-Fi shows the one command that switches you over (see SCHOOL WI-FI below).
 - Blank icons in the sidebar = no icon theme installed. Install adwaita-icon-theme or
   papirus-icon-theme.
 - Plain/light look: that's the GTK theme. Set it (and dark mode) with nwg-look on Hyprland/Sway,
@@ -166,6 +166,22 @@ Type your school username (like firstname.lastname) and password, click "Set up 
 - If it doesn't connect but your password is right, it may have EXPIRED. It can still work on
   Outlook/Teams but not on Wi-Fi. Log into a school computer to change it, then try again.
 - Don't keep retrying with a wrong password, the school can lock your account for a while.
+- If it fails, the message says why (wrong password, weak signal, certificate...), worked out from
+  the laptop's Wi-Fi log.
+
+Arch (and some other distros) often have TWO Wi-Fi programs running at once: iwd, left on by the
+installer, plus NetworkManager. They fight over the Wi-Fi card, so it drops out or won't log in.
+School Wi-Fi and Internet check both spot this and show the command that turns the extra one off
+(like  sudo systemctl disable --now iwd.service). Same if NetworkManager is set to run Wi-Fi
+through iwd, which can't do school Wi-Fi: they show the command that switches it back.
+
+Connected but websites crawl or only load after lots of refreshes? Run "Internet check" WHILE
+it's happening (on the school Wi-Fi). It times the Wi-Fi link, the DNS servers, a few websites,
+IPv6 and the download speed, and says which one is the problem (with the fix if there is one).
+
+Still not working? Run "Internet check", click Copy under Details and send it to whoever's
+helping you. At the bottom it has the technical bits (Wi-Fi card, what's running, the timings,
+the Wi-Fi log from the last times you were at school), with your username and password left out.
 
 
 SCHOOL APPS

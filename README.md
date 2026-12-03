@@ -22,7 +22,7 @@ Details for each are under "Getting it" in [README.txt](README.txt). Once you ha
 | OneDrive | Keeps your school OneDrive in a folder on your laptop (uses [OneDrive Client for Linux](https://github.com/abraunegg/onedrive)), browser sign-in |
 | Minecraft Education | Installs [EduLauncher](https://github.com/marcusxryanxtylerxjohn/EduLauncher) (Intel/AMD or ARM) with the school fixes |
 | Document fonts | Free fonts with the same sizes as Calibri, Cambria, Georgia, Arial, Times New Roman |
-| Internet check | Says in plain words why the internet isn't working (changes nothing) |
+| Internet check | Says in plain words why the internet or school Wi-Fi isn't working, and spots Wi-Fi programs fighting each other (common on Arch). Changes nothing |
 | Fix website warnings | Adds the school web filter's certificate to your browsers (and can remove it) |
 | Battery health | How worn out your battery is |
 | Update School Tools | Gets the newest version of School Tools from here, keeping everything you set up |
